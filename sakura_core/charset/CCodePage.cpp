@@ -13,10 +13,12 @@
 #include "CCodePage.h"
 #include "charcode.h"
 #include "codechecker.h"
-#include "dlg/CDialog.h"
 #include "util/tchar_convert.h"
 #include <algorithm>
+#ifdef _WIN32
+#include "dlg/CDialog.h"
 #include "apiwrap/StdControl.h"
+#endif
 
 typedef BOOL (WINAPI *pfn_GetCPInfoExT_t)(UINT, DWORD, CPINFOEX*);
 
@@ -342,6 +344,10 @@ EEncodingTrait CCodePage::GetEncodingTrait(int charcodeEx)
 	}
 }
 
+#ifdef _WIN32
+// ここから #endif までは、コードページ一覧の取得とコンボボックスへの設定 (Windows の UI 層向け)。
+// Windows 以外への移植時は、UI 層の実装と合わせて各プラットフォームで用意する。
+
 volatile CCodePage::CodePageList* s_list = nullptr;
 
 struct sortByCodePage{
@@ -426,6 +432,7 @@ int CCodePage::AddComboCodePages([[maybe_unused]] HWND hwnd, HWND combo, int nSe
 	::SetFocus(combo);
 	return nSel;
 }
+#endif // _WIN32
 
 int CCodePage::MultiByteToWideChar2( UINT codepage, int flags, const char* pSrc, int nSrcLen, wchar_t* pDst, int nDstLen )
 {

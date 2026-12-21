@@ -28,7 +28,7 @@ public:
 	[[nodiscard]] std::wstring GetDirPath() const
 	{
 		std::filesystem::path path{ *this };
-		return path.remove_filename();
+		return path.remove_filename().wstring();
 	}
 
 	//拡張子を取得する

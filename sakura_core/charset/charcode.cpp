@@ -9,7 +9,7 @@
 #include "StdAfx.h"
 #include "charset/charcode.h"
 #include <array>
-#include "env/DLLSHAREDATA.h"
+#include "util/design_template.h"
 
 /*! キーワードキャラクタ */
 const std::array<unsigned char, 128> gm_keyword_char = {
@@ -222,7 +222,7 @@ namespace WCODE {
 
 			pcache = &m_localcache[fMode];
 			if( cmode == CWM_CACHE_SHARE ){
-				pcache->SelectCache( &(GetDllShareData().m_sCharWidth) );
+				pcache->SelectCache( &GetSharedCharWidthCache() );
 			}else{
 				if( m_parCache[fMode] == 0 ){
 					m_parCache[fMode] = new SCharWidthCache;

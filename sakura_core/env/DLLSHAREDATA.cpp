@@ -36,6 +36,16 @@ DLLSHAREDATA& GetDllShareData()
 	return *pShareData;
 }
 
+/*!
+ * プロセス間で共有する文字幅キャッシュを返す
+ *
+ * @throw CShareDataが初期化されていない
+ */
+SCharWidthCache& GetSharedCharWidthCache()
+{
+	return GetDllShareData().m_sCharWidth;
+}
+
 CShareDataLockCounter::CShareDataLockCounter(){
 	LockGuard<CMutex> guard( g_cKeywordMutex );
 	assert_warning( 0 <= GetDllShareData().m_nLockCount );

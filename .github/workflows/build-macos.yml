@@ -1,0 +1,63 @@
+name: macOS Build and Test
+
+# 非 Windows 環境向けの移植済みコア部分 (src/portable) をビルドしてテストする。
+# 移植方針と進捗は docs/macos-port.md を参照。
+
+on:
+  push:
+    paths-ignore:
+      - '**/*.md'
+      - '.gitignore'
+      - '.editorconfig'
+  pull_request:
+    paths-ignore:
+      - '**/*.md'
+      - '.gitignore'
+      - '.editorconfig'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    name: ${{ matrix.os }} ${{ matrix.configuration }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest]
+        configuration: [Debug, Release]
+        include:
+          # Linux でも同じ移植レイヤーがビルドできることを確認する
+          - os: ubuntu-latest
+            configuration: Debug
+
+    env:
+      # std::pmr などを使うため macOS 14 以降を対象にする
+      MACOSX_DEPLOYMENT_TARGET: '14.0'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+      - name: Install GoogleTest (macOS)
+        if: runner.os == 'macOS'
+        run: brew install googletest
+
+      - name: Install GoogleTest (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtest-dev libgmock-dev
+
+      - name: Configure
+        run: >
+          cmake -S . -B build/portable
+          -DCMAKE_BUILD_TYPE=${{ matrix.configuration }}
+
+      - name: Build
+        run: cmake --build build/portable --parallel
+
+      - name: Test
+        run: ctest --test-dir build/portable --output-on-failure

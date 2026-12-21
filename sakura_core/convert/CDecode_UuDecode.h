@@ -14,6 +14,7 @@
 #pragma once
 
 #include "convert/CDecode.h"
+#include "basis/CMyString.h"
 
 class CDecode_UuDecode final : public CDecode{
 private:
