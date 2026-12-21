@@ -273,6 +273,14 @@ void InitCharWidthCache( const LOGFONT &lf, ECharWidthFontMode fMode=CWM_FONT_ED
 void InitCharWidthCacheFromDC(const LOGFONT* lfs, ECharWidthFontMode fMode, HDC hdcOrg );
 [[nodiscard]] CCharWidthCache& GetCharWidthCache();
 
+/*!
+	プロセス間で共有する文字幅キャッシュを返す。
+
+	Windows では共有メモリ (DLLSHAREDATA) 上のキャッシュを返す。
+	文字コード処理を共有メモリから切り離すため、実体は env/DLLSHAREDATA.cpp に置く。
+ */
+[[nodiscard]] SCharWidthCache& GetSharedCharWidthCache();
+
 namespace WCODE {
 	//!半角文字(縦長長方形)かどうか判定
 	bool IsHankaku(wchar_t wc, CCharWidthCache& cache = GetCharWidthCache());

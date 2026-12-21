@@ -394,7 +394,7 @@ int CPropWin::GetData( HWND hwndDlg )
 	HWND hwndCombo = ::GetDlgItem( hwndDlg, IDC_COMBO_LANGUAGE );
 	int nSelPos = ApiWrap::Combo_GetCurSel( hwndCombo );
 	if (const auto& langInfo = CSelectLang::GetLangInfo(nSelPos); langInfo.m_Path != m_Common.m_sWindow.m_szLanguageDll) {
-		wcsncpy_s(m_Common.m_sWindow.m_szLanguageDll, langInfo.GetDllName(), _TRUNCATE);
+		wcsncpy_s(m_Common.m_sWindow.m_szLanguageDll, langInfo.GetDllName().c_str(), _TRUNCATE);
 	}
 
 	return TRUE;

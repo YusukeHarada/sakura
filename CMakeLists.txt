@@ -3,6 +3,13 @@ cmake_minimum_required(VERSION 3.16)
 # Define primary project
 project(sakura LANGUAGES CXX)
 
+# Windows 以外 (macOS など) では、移植済みのコア部分だけをビルドする。
+if(NOT WIN32)
+  enable_testing()
+  add_subdirectory(src/portable)
+  return()
+endif()
+
 # Include sakura.cmake for sub-targets
 include(${CMAKE_SOURCE_DIR}/src/main/cmake/sakura.cmake)
 

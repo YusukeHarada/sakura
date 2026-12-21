@@ -37,6 +37,19 @@ cmake --build build/MinGW
 ctest --test-dir build/MinGW --output-on-failure
 ```
 
+### macOS / Linux (porting in progress — core library and tests only)
+
+Only the OS-independent core (`src/portable`, see `docs/macos-port.md`) is built; there is no editor executable yet.
+
+```bash
+brew install googletest   # or: apt install libgtest-dev libgmock-dev
+cmake -S . -B build/portable -DCMAKE_BUILD_TYPE=Debug
+cmake --build build/portable --parallel
+ctest --test-dir build/portable --output-on-failure
+```
+
+To port another `sakura_core` source, add it to `SAKURA_PORTABLE_CORE_SOURCES` in `src/portable/CMakeLists.txt` and supply missing Win32/CRT pieces in `src/portable/include/sakura_platform/` (declarations) and `src/portable/src/` (implementations). Changes to `sakura_core` must keep Windows behavior identical. Do not branch on `sizeof(wchar_t)` (it is 4 bytes on macOS/Linux; code units are still UTF-16).
+
 ### Useful Build Environment Variables
 
 | Variable | Effect |

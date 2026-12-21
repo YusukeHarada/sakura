@@ -180,7 +180,7 @@ TEST(StaticString, test001)
 	EXPECT_THAT(sv, StrEq(L"C:\\work"));
 
 	const std::filesystem::path p{ path };
-	EXPECT_THAT(p, StrEq(L"C:\\work"));
+	EXPECT_THAT(p.wstring(), StrEq(L"C:\\work"));
 
 	const std::span<WCHAR> s{ path };
 	EXPECT_THAT(std::data(s), StrEq(L"C:\\work"));

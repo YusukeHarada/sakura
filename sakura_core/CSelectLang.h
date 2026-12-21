@@ -56,7 +56,8 @@ public:
 
 		~SSelLangInfo() noexcept;
 
-		LPCWSTR	GetDllName() const noexcept { return m_Path.c_str(); }
+		// path::c_str() は Windows 以外では char* を返すため、ワイド文字列に変換して返す。
+		[[nodiscard]] std::wstring GetDllName() const { return m_Path.wstring(); }
 		LPCWSTR	GetLangName() const noexcept { return m_LangName.c_str(); }
 
 		bool	Load();
